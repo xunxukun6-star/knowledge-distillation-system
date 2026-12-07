@@ -1,0 +1,11 @@
+# 来源登记表（只追加）
+# kind: text / web / dataset
+# independence_group: wikimedia / book_<work-id> / authority_record /
+#                     scholarly_independent / archive_original / independent_web
+sources: {}
+#  my-source-id:
+#    kind: text
+#    path: 02-sources/<目录>/full.md
+#    original_path: 02-sources/<目录>/origin.pdf
+#    work_id: <work-id>
+#    independence_group: book_<work-id>

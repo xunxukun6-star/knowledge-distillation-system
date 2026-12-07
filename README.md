@@ -1,0 +1,78 @@
+# 知识蒸馏系统（Knowledge Distillation System, KDS）
+
+> 人文社科知识蒸馏系统：从学术来源提炼知识元、记录证据与关系，再由知识元涌现知识结构。
+
+本仓库是系统的**规则、数据与脚本骨架**。规则正文以 `01-rules/` 为准，搭建与使用总览见
+[《知识蒸馏系统搭建手册》](docs/知识蒸馏系统搭建手册.md)。
+
+## 一条铁律
+
+**Agent 做语义，脚本做机械。** 脚本不判类型、不判关系方向、不判知识结构。
+
+## 三个组成
+
+| 组成 | 位置 | 职责 |
+|---|---|---|
+| 规则（静态契约） | `01-rules/` | 约束，不执行 |
+| 语义任务 | Agent / 人 | 阅读提炼、补足、验证、发现、呈现 |
+| 机械脚本 | `05-scripts/` | 校验、索引、状态计算、图谱渲染 |
+
+## 六个工作区
+
+```
+KDS/
+├── 01-rules/       规则契约（25 个文件）
+├── 02-sources/     来源原文 + 登记表（只追加）
+├── 03-knowledge/   交接物（下游读）
+├── 04-processing/  过程与审计（追溯用，下游不读）
+├── 05-scripts/     机械脚本
+└── 06-ui-preview/  静态可视化原型
+```
+
+## 搭建七步
+
+1. 分类：15 类 + 子类 + 角色 + 准入四问
+2. 字段：元数据 14 项 + 内容五节 + 各类字段组
+3. 关系：44 谓词 + domain/range + 关系区写法
+4. 证据：9 列 + claim_scope + 独立性 + 状态派生
+5. 工作流：五个语义任务 + 触发条件
+6. 发现：KU → Topic → Theme → Dimension → Domain
+7. 门禁：脚本检查 + 语义审阅 + 放行顺序
+
+后一步依赖前一步。
+
+## 从零到第一张卡（摘要）
+
+```bash
+# 0. Python 3.9+，安装 PyYAML；所有命令在仓库根目录运行
+pip install -r requirements.txt
+
+# 1. 登记来源：编辑 02-sources/registry.yml
+# 2. 检查转写
+python 05-scripts/verify_fullmd.py <full.md> <content_list_v2.json>
+
+# 3. 阅读提炼：建卡 / 补卡 / 分类账（Agent 语义任务）
+# 4. 登记证据：9 列证据表
+# 5. 语义判读：_review.yml / _claim_reviews.jsonl / _support_bundles.yml
+
+# 6. 状态派生
+python 05-scripts/status.py            # 先报告
+python 05-scripts/status.py --fix      # 授权后回写
+
+# 7. 重建派生
+python 05-scripts/index.py
+python 05-scripts/graph.py
+python 05-scripts/structure_build.py
+
+# 8. 检查
+python -m unittest discover -s 05-scripts -q
+python 05-scripts/check_pipeline.py
+python 05-scripts/semantic_review.py
+
+# 9. 攒够 20 个新 KU 后触发知识发现（Agent 语义任务）
+```
+
+## 当前状态
+
+本骨架由搭建手册提炼生成，规则文件目前是**摘要版**，`05-scripts/` 为**占位脚本**，
+尚未实现机械逻辑。原始 PDF / 数据集只读，永不修改。请勿把「模板跑通」当成「语义正确」。

@@ -1,0 +1,28 @@
+# 受控谓词表（唯一机器事实源）
+# 状态：骨架示例。手册声明共 44 个正向谓词，完整清单待补。
+# 未列入的谓词不得使用；禁止 related_to / associated_with。
+
+version: 0
+status: draft
+
+banned:
+  - related_to
+  - associated_with
+
+predicates:
+  - name: member_of
+    zh: 成员属于
+    domain: [person]
+    range: [family, institution]
+  - name: father
+    zh: 父亲
+    domain: [person]
+    range: [person]
+  - name: creator
+    zh: 创作者
+    domain: [person]
+    range: [work]
+  - name: supersedes
+    zh: 替代
+    domain: [person, institution, work, publication, concept]
+    range: [person, institution, work, publication, concept]
