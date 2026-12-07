@@ -5,3 +5,8 @@ __pycache__/
 # 原始 PDF / 数据集体量大，不纳入版本控制；仅登记路径
 *.pdf
 02-sources/**/images/
+# 密钥与本地解析产物，绝不入库
+sk.txt
+.env
+*.key
+MinerU_Output/

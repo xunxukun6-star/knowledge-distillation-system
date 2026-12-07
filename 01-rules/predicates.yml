@@ -1,28 +1,72 @@
 # 受控谓词表（唯一机器事实源）
-# 状态：骨架示例。手册声明共 44 个正向谓词，完整清单待补。
-# 未列入的谓词不得使用；禁止 related_to / associated_with。
+# 共 44 个正向谓词；未列入的谓词不得使用。
+# 状态：draft。依据手册示例 + 设计史论知识库 17 类关系整理，待人工逐条核定。
+# domain/range 为强制表：不符合者关系不建。禁止 related_to / associated_with。
 
-version: 0
+version: 1
 status: draft
+count: 44
+source: 手册示例 + bauhaus-design-history-kb 17 类关系
 
 banned:
   - related_to
   - associated_with
 
 predicates:
-  - name: member_of
-    zh: 成员属于
-    domain: [person]
-    range: [family, institution]
-  - name: father
-    zh: 父亲
-    domain: [person]
-    range: [person]
-  - name: creator
-    zh: 创作者
-    domain: [person]
-    range: [work]
-  - name: supersedes
-    zh: 替代
-    domain: [person, institution, work, publication, concept]
-    range: [person, institution, work, publication, concept]
+  # 亲缘与人物
+  - {name: father,             zh: 父亲,     domain: [person],                                range: [person]}
+  - {name: mother,             zh: 母亲,     domain: [person],                                range: [person]}
+  - {name: spouse,             zh: 配偶,     domain: [person],                                range: [person]}
+  - {name: child,              zh: 子女,     domain: [person],                                range: [person]}
+  - {name: sibling,            zh: 兄弟姐妹, domain: [person],                                range: [person]}
+  - {name: mentor_of,          zh: 师承,     domain: [person],                                range: [person]}
+  - {name: student_of,         zh: 受教于,   domain: [person],                                range: [person]}
+  - {name: collaborator_with,  zh: 合作,     domain: [person],                                range: [person, institution]}
+
+  # 机构、成员与职务
+  - {name: member_of,          zh: 成员属于, domain: [person],                                range: [family, institution]}
+  - {name: founder_of,         zh: 创办,     domain: [person],                                range: [institution, political-entity]}
+  - {name: employed_by,        zh: 任职于,   domain: [person],                                range: [institution, political-entity]}
+  - {name: held_position_at,   zh: 担任职务于, domain: [person],                              range: [institution, political-entity]}
+  - {name: studied_at,         zh: 就读于,   domain: [person],                                range: [institution]}
+  - {name: directed,           zh: 主持,     domain: [person],                                range: [institution, work, event]}
+  - {name: affiliated_with,    zh: 隶属于,   domain: [person],                                range: [institution, political-entity]}
+
+  # 创作、出版与展示
+  - {name: creator,            zh: 创作者,   domain: [person],                                range: [work, publication, archive]}
+  - {name: designer_of,        zh: 设计,     domain: [person],                                range: [work, building]}
+  - {name: commissioned_by,    zh: 委托方,   domain: [person, institution],                   range: [work, building]}
+  - {name: published_by,       zh: 出版方,   domain: [publication],                           range: [institution, person]}
+  - {name: edited_by,          zh: 编者,     domain: [publication],                           range: [person]}
+  - {name: translated_by,      zh: 译者,     domain: [publication],                           range: [person]}
+  - {name: illustrated_by,     zh: 图绘者,   domain: [publication, work],                     range: [person]}
+  - {name: exhibited_at,       zh: 展出于,   domain: [work],                                  range: [institution, place, event]}
+
+  # 概念、术语与思想
+  - {name: influenced,         zh: 影响,     domain: [person, concept, work],                 range: [person, concept, work]}
+  - {name: derived_from,       zh: 源于,     domain: [concept, work, term],                   range: [concept, work, term]}
+  - {name: interpreted,        zh: 阐释,     domain: [person, work],                          range: [concept, term, work]}
+  - {name: critiqued,          zh: 批评回应, domain: [person, work],                          range: [person, work, concept]}
+  - {name: coined,             zh: 提出,     domain: [person],                                range: [term, concept]}
+  - {name: defined_by,         zh: 定义于,   domain: [term, concept],                         range: [publication, person, work]}
+  - {name: part_of,            zh: 组成部分, domain: [work, concept, term, event],            range: [work, concept, term, event, institution]}
+
+  # 时空与事件
+  - {name: located_in,         zh: 所在地,   domain: [person, building, work, place, event],  range: [place]}
+  - {name: happened_at,        zh: 发生于,   domain: [event],                                 range: [place, building]}
+  - {name: participated_in,    zh: 参与,     domain: [person, institution],                   range: [event, procedure]}
+  - {name: occurred_during,    zh: 同期,     domain: [event],                                 range: [event]}
+  - {name: preceded,           zh: 先于,     domain: [event],                                 range: [event]}
+  - {name: succeeded,          zh: 继于,     domain: [event],                                 range: [event]}
+
+  # 文献、著录与保存
+  - {name: cited_in,           zh: 被引用于, domain: [publication, work, archive],            range: [publication, work, archive]}
+  - {name: documented_in,      zh: 著录于,   domain: [person, institution, work, event],      range: [archive, publication]}
+  - {name: supersedes,         zh: 替代,     domain: [person, institution, work, publication, concept], range: [person, institution, work, publication, concept]}
+  - {name: preserved_in,       zh: 保存于,   domain: [work, archive, publication],            range: [institution, place, archive]}
+  - {name: collected_by,       zh: 收藏于,   domain: [work],                                  range: [person, institution]}
+  - {name: archived_at,        zh: 归档于,   domain: [archive, publication],                  range: [institution, place]}
+
+  # 文化与传播
+  - {name: spread_to,          zh: 传播至,   domain: [concept, culture, work],                range: [place, institution, culture]}
+  - {name: belongs_to_culture, zh: 属于文化, domain: [person, work, concept, event, place],   range: [culture, civilization]}

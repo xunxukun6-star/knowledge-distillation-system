@@ -2,7 +2,16 @@
 # kind: text / web / dataset
 # independence_group: wikimedia / book_<work-id> / authority_record /
 #                     scholarly_independent / archive_original / independent_web
-sources: {}
+sources:
+  whd:
+    kind: book
+    title: 世界设计史（I、II）
+    meta_path: 02-sources/whd/meta.yml
+    chapters: 45
+    access: local_only
+    independence_group: book_whd
+    note: 受版权保护，PDF 与 MinerU 全文不入库；仅登记元数据与本地路径
+
 #  my-source-id:
 #    kind: text
 #    path: 02-sources/<目录>/full.md
