@@ -5,6 +5,12 @@
 本仓库是系统的**规则、数据与脚本骨架**。规则正文以 `01-rules/` 为准，搭建与使用总览见
 [《知识蒸馏系统搭建手册》](docs/知识蒸馏系统搭建手册.md)。
 
+## 应用实例
+
+本仓库提供规则与契约；[包豪斯（1919—1933）及其国际传播 · 设计史论专题知识库](https://github.com/xunxukun6-star/bauhaus-design-history-kb) 是以《世界设计史》（I、II）为语料的一次完整实践：225 条知识元、362 条关系、39 项著录来源，承载任务一《设计史论知识库建设报告》与任务二《专题史论论文》。
+
+该知识库的 `data/evidence.csv` 按本仓库「有值必有证据」原则建立 9 列证据表，`claim_scope`、`independence_group`、置信度派生、五层发现与「Agent 做语义，脚本做机械」等契约均与之对应。在线图谱见 https://xunxukun6-star.github.io/bauhaus-design-history-kb/ 。
+
 ## 一条铁律
 
 **Agent 做语义，脚本做机械。** 脚本不判类型、不判关系方向、不判知识结构。
