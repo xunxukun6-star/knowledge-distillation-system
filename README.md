@@ -47,6 +47,31 @@ KDS/
 
 后一步依赖前一步。
 
+## 已实现的机械脚本（v0.1）
+
+| 脚本 | 作用 | 用法 |
+|---|---|---|
+| `validate.py` | 元数据、关系槽位、证据 9 列、禁用谓词检查 | `python 05-scripts/validate.py --data-dir <实例目录> [--strict]` |
+| `status.py` | 按证据独立性派生 `evidence_status` / `confidence` | `python 05-scripts/status.py --data-dir <实例目录> [--fix] [--strict]` |
+| `index.py` | 生成知识元派生索引 | `python 05-scripts/index.py --data-dir <实例目录> --out <输出.json>` |
+| `graph.py` | 关系去重并渲染 `relations.json` / `graph.json` / `graph.html` | `python 05-scripts/graph.py --data-dir <实例目录> --out-dir <输出目录>` |
+| `kb_import.py` | 把设计史论知识库实例机械映射为 KDS 实例格式 | `python 05-scripts/kb_import.py --kb-dir <KB仓库> --out <实例目录>` |
+
+实例目录需含 `units.csv`、`relations.csv`、`evidence.csv`、`sources.csv`；样例见 `examples/sample/`。
+完整流程示例：
+
+```bash
+python 05-scripts/kb_import.py --kb-dir ../bauhaus-design-history-kb --out ./kds_run
+python 05-scripts/validate.py --data-dir ./kds_run
+python 05-scripts/status.py --data-dir ./kds_run --fix
+python 05-scripts/index.py --data-dir ./kds_run --out ./kds_run/_index.json
+python 05-scripts/graph.py --data-dir ./kds_run --out-dir ./kds_run
+python -m unittest discover -s 05-scripts -q
+```
+
+`status.py` 只把「已审阅且 `verdict=supported`」的证据计入；`externally_verified` 与 `high`
+需人工确认。槽位不匹配的 KB 关系进入 `candidate_relations.jsonl`，不强行建边。
+
 ## 从零到第一张卡（摘要）
 
 ```bash
@@ -80,5 +105,6 @@ python 05-scripts/semantic_review.py
 
 ## 当前状态
 
-本骨架由搭建手册提炼生成，规则文件目前是**摘要版**，`05-scripts/` 为**占位脚本**，
-尚未实现机械逻辑。原始 PDF / 数据集只读，永不修改。请勿把「模板跑通」当成「语义正确」。
+本仓库由搭建手册提炼生成。规则文件目前仍是**摘要版**；`05-scripts/` 中 `validate` / `status` /
+`index` / `graph` / `kb_import` 已实现并通过回归测试，其余脚本仍为占位。原始 PDF / 数据集只读，
+永不修改。请勿把「机械通过」当成「语义正确」。

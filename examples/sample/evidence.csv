@@ -1,0 +1,5 @@
+﻿evidence_id,ku_id,field,source_id,source_span,original_quote,claim_scope,independence_group,accessed_date,reviewed,verdict
+evd-001,gropius,任职,WD21,p3,1919年任校长,source_claim,book_WD21,2026-12-07,true,supported
+evd-002,gropius,任职,S02,p12,格罗皮乌斯于1919年出任包豪斯校长,source_claim,scholarly_independent,2026-12-07,true,supported
+evd-003,bauhaus,成立,WD21,p4,1919年包豪斯在魏玛成立,basic_fact,book_WD21,2026-12-07,true,supported
+evd-004,manifesto,作者,WD21,p4,宣言由格罗皮乌斯起草,basic_fact,book_WD21,2026-12-07,true,supported

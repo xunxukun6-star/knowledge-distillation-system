@@ -13,10 +13,13 @@
 7. 进池，不删除、可复活：Other / 候选关系 / 休眠 / mention。
 8. 脚本只做机械：不判类型、不判关系方向、不判知识结构。
 
-## 脚本清单（占位，待实现）
+## 脚本清单
 
-`validate.py` · `status.py` · `index.py` · `graph.py` · `structure_build.py` ·
-`check_pipeline.py` · `verify_fullmd.py` · `semantic_review.py` ·
-`fetch_wiki_full.py` · `extract_wiki_literature.py` · `apply_research_literature.py` ·
-`migrate_s1_evidence.py` · `refill_original_quote.py` · `evidence_utils.py` ·
-`relation_rules.py` · `source_registry.py` · `relation_gate.py` · `test_*.py`（6 个）
+已实现：`validate.py` · `status.py` · `index.py` · `graph.py` · `kb_import.py` ·
+`kds_common.py` · `test_pipeline.py`（5 项回归测试）
+
+仍为占位：`structure_build.py` · `check_pipeline.py` · `verify_fullmd.py` ·
+`semantic_review.py` · `fetch_wiki_full.py` · `extract_wiki_literature.py` ·
+`apply_research_literature.py` · `migrate_s1_evidence.py` · `refill_original_quote.py` ·
+`evidence_utils.py` · `relation_rules.py` · `source_registry.py` · `relation_gate.py` ·
+`test_00*.py`（6 个占位测试）

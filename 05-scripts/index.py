@@ -1,16 +1,33 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成 units/_index.json
+"""由 units.csv 生成派生索引 _index.json。不手改、不判语义。"""
+import argparse
+from collections import Counter
+from pathlib import Path
 
-状态：占位脚本。骨架阶段尚未实现机械逻辑，禁止在此加入语义判断。
-职责边界：只校验、汇总、导出待核材料；不判类型、不判关系方向、不判知识结构、
-不自动补写引文。
-"""
+from kds_common import DEFAULT_INSTANCE, ROOT, emit, load_instance, write_json
 
 
 def main():
-    raise NotImplementedError("index.py 尚未实现；本仓库当前为规则与目录骨架。")
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--data-dir", default=str(DEFAULT_INSTANCE))
+    ap.add_argument("--out", default=str(ROOT / "03-knowledge" / "units" / "_index.json"))
+    a = ap.parse_args()
+    units = load_instance(a.data_dir)["units"]
+    index = {
+        "generated": True,
+        "count": len(units),
+        "by_type": dict(Counter(u.get("type", "") for u in units)),
+        "units": [
+            {"id": u.get("id"), "title": u.get("title"), "type": u.get("type"),
+             "path": u.get("path", "")}
+            for u in units
+        ],
+    }
+    write_json(Path(a.out), index)
+    emit({"命令": "index", "输出": a.out, "知识元": len(units), "类型分布": index["by_type"]})
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -1,0 +1,3 @@
+﻿id,subj,pred,obj,source_id
+REL-001,gropius,employed_by,bauhaus,WD21
+REL-002,gropius,creator,manifesto,WD21
